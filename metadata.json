@@ -1,0 +1,6 @@
+{
+  "name": "Notulenin",
+  "description": "Record meetings, transcribe conversations into timestamped notes, and generate clear structured meeting minutes automatically.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

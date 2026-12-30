@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-fluent-accent: #7e74ee;
+  --color-fluent-accent-hover: #6d62ec;
+  --color-fluent-accent-deep: #4f46ba;
+  --color-fluent-tint: #e4e2fc;
+  --color-fluent-tint-soft: #f0effd;
+  --color-fluent-border: #d5d1f6;
+  --color-fluent-ink: #242424;
+  --color-fluent-body: #424242;
+  --color-fluent-muted: #6e6c82;
+}
+
+:root {
+  --shell-bg: #eef0fd;
+  --surface: rgba(255, 255, 255, 0.94);
+  --surface-frosted: rgba(255, 255, 255, 0.78);
+  --ink: #242424;
+  --ink-body: #424242;
+  --ink-secondary: #616161;
+  --ink-muted: #7f7c94;
+  --accent: #7e74ee;
+  --accent-hover: #6d62ec;
+  --accent-deep: #4f46ba;
+  --accent-tint: #e4e2fc;
+  --accent-border: rgba(126, 116, 238, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fluent UI Mica-inspired pastel sky -> periwinkle -> orchid blush ambient canvas */
+body,
+.fluent-bg {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: #f0effd;
+  background-image:
+    radial-gradient(ellipse 70% 65% at 88% 8%, rgba(239, 198, 248, 0.78) 0%, rgba(239, 198, 248, 0) 68%),
+    radial-gradient(ellipse 65% 60% at 8% 12%, rgba(220, 234, 255, 0.85) 0%, rgba(220, 234, 255, 0) 65%),
+    radial-gradient(ellipse 58% 58% at 14% 88%, rgba(219, 226, 254, 0.72) 0%, rgba(219, 226, 254, 0) 66%),
+    radial-gradient(ellipse 55% 55% at 92% 86%, rgba(238, 226, 251, 0.7) 0%, rgba(238, 226, 251, 0) 68%),
+    linear-gradient(135deg, #eff4ff 0%, #ebedfc 45%, #f5e6fb 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.soft-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(126, 116, 238, 0.13);
+  box-shadow:
+    0 2px 6px rgba(79, 70, 186, 0.04),
+    0 12px 30px rgba(79, 70, 186, 0.075);
+}
+
+.soft-pill-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(126, 116, 238, 0.14);
+  box-shadow:
+    0 2px 6px rgba(79, 70, 186, 0.035),
+    0 8px 20px rgba(79, 70, 186, 0.06);
+}
+
+.fluent-sidebar {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-right: 1px solid rgba(126, 116, 238, 0.14);
+}
+
+.fluent-btn-primary {
+  background: linear-gradient(180deg, #8b82f2 0%, #786dee 100%);
+  color: #ffffff;
+  box-shadow:
+    0 2px 6px rgba(79, 70, 186, 0.18),
+    0 8px 22px rgba(120, 109, 238, 0.28);
+}
+.fluent-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #7e74ee 0%, #685ce5 100%);
+}
+
+.fluent-btn-secondary {
+  background: #ffffff;
+  color: #4f46ba;
+  border: 1px solid #a6a0ee;
+}
+.fluent-btn-secondary:hover:not(:disabled) {
+  background: #f0effd;
+}
+
+.fluent-tint-banner {
+  background: linear-gradient(90deg, rgba(223, 223, 249, 0.92) 0%, rgba(235, 228, 252, 0.92) 100%);
+  border: 1px solid rgba(126, 116, 238, 0.18);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 186, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 186, 0.36);
+}
+
+/* Fluent UI Range Slider styling matching reference image */
+input[type="range"] {
+  accent-color: #7e74ee;
+}
+
+@media print {
+  body,
+  .fluent-bg {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-doc {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
